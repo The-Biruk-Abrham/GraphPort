@@ -31,12 +31,12 @@ export default async function LoginPage({
       <form action={login} className="glass-panel w-full max-w-md space-y-6 rounded-xl p-8">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Owner Login</p>
-          <h1 className="mt-2 font-display text-3xl font-semibold text-white">Aman Creative</h1>
+          <h1 className="mt-2 font-display text-3xl font-semibold text-white">Biruk Abrham</h1>
         </div>
         <input type="hidden" name="redirect" value={params.redirect ?? '/admin/dashboard'} />
         <label className="block space-y-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">Email</span>
-          <input name="email" type="email" required className="w-full rounded border border-white/10 bg-black/30 p-3 text-white outline-none focus:border-primary" />
+          <span className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">Username / Email</span>
+          <input name="email" type="text" required placeholder="biruk" className="w-full rounded border border-white/10 bg-black/30 p-3 text-white outline-none focus:border-primary" />
         </label>
         <label className="block space-y-2">
           <span className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">Password</span>

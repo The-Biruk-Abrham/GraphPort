@@ -54,51 +54,55 @@ export function Contact({ email, phone, whatsapp }: ContactProps) {
         <Reveal className="space-y-4">
           <SectionLabel>Get in Touch</SectionLabel>
           <SectionTitle>
-            Let&apos;s Create Something{' '}
-            <span className="text-primary">Legendary</span>
+            Let&apos;s Design Something{' '}
+            <span className="text-primary">Memorable</span>
           </SectionTitle>
           <p className="text-lg text-on-surface-variant">
-            Ready to elevate your visual content? Fill out the form or reach out through our
-            social channels. We typically respond within 24 hours.
+            Open to graphic design roles, brand identity projects, and creative collaborations.
+            Fill out the form or reach out directly — I reply fast.
           </p>
 
           <div className="flex flex-col gap-6 pt-10">
             <a href={`mailto:${contactEmail}`} className="group flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:bg-primary/10">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/20 transition-colors group-hover:bg-primary/10">
                 <span className="material-symbols-outlined text-primary">mail</span>
               </div>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant">EMAIL US</div>
+                <div className="font-mono text-xs text-on-surface-variant">EMAIL</div>
                 <div className="font-bold text-white">{contactEmail}</div>
               </div>
             </a>
 
-            <a href={`tel:${contactPhone.replace(/\s+/g, '')}`} className="group flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:bg-primary/10">
-                <span className="material-symbols-outlined text-primary">call</span>
-              </div>
-              <div>
-                <div className="font-mono text-xs text-on-surface-variant">CALL US</div>
-                <div className="font-bold text-white">{contactPhone}</div>
-              </div>
-            </a>
+            {contactPhone ? (
+              <a href={`tel:${contactPhone.replace(/\s+/g, '')}`} className="group flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/20 transition-colors group-hover:bg-primary/10">
+                  <span className="material-symbols-outlined text-primary">call</span>
+                </div>
+                <div>
+                  <div className="font-mono text-xs text-on-surface-variant">PHONE</div>
+                  <div className="font-bold text-white">{contactPhone}</div>
+                </div>
+              </a>
+            ) : null}
 
-            <a href={`https://wa.me/251${contactWhatsApp.replace(/\D/g, '').replace(/^0/, '')}`} target="_blank" rel="noreferrer" className="group flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:bg-primary/10">
-                <span className="material-symbols-outlined text-primary">chat</span>
-              </div>
-              <div>
-                <div className="font-mono text-xs text-on-surface-variant">WHATSAPP</div>
-                <div className="font-bold text-white">{contactWhatsApp}</div>
-              </div>
-            </a>
+            {contactWhatsApp ? (
+              <a href={`https://wa.me/251${contactWhatsApp.replace(/\D/g, '').replace(/^0/, '')}`} target="_blank" rel="noreferrer" className="group flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/20 transition-colors group-hover:bg-primary/10">
+                  <span className="material-symbols-outlined text-primary">chat</span>
+                </div>
+                <div>
+                  <div className="font-mono text-xs text-on-surface-variant">WHATSAPP</div>
+                  <div className="font-bold text-white">{contactWhatsApp}</div>
+                </div>
+              </a>
+            ) : null}
 
             <div className="group flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:bg-primary/10">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/20 transition-colors group-hover:bg-primary/10">
                 <span className="material-symbols-outlined text-primary">share</span>
               </div>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant">FOLLOW US</div>
+                <div className="font-mono text-xs text-on-surface-variant">CONNECT</div>
                 <div className="flex flex-wrap gap-4 font-bold text-white">
                   {socialLinks.map((link) => (
                     <a

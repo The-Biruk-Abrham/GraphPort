@@ -1,16 +1,23 @@
 import { z } from 'zod'
 
+const imagePathOrUrl = z
+  .string()
+  .refine(
+    (val) => val.startsWith('/') || /^https?:\/\/.+/i.test(val),
+    'Valid image URL or local upload path is required',
+  )
+
 export const projectSchema = z
   .object({
     title: z.string().min(2),
     slug: z.string().min(2).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a URL-friendly slug'),
     description: z.string().min(10),
     category: z.string().min(2),
-     tags: z.array(z.string()).optional(),
-    thumbnail: z.string().url().optional(),
-    thumbnailUrl: z.string().url().optional(),
+    tags: z.array(z.string()).optional(),
+    thumbnail: imagePathOrUrl.optional(),
+    thumbnailUrl: imagePathOrUrl.optional(),
     videoUrl: z.string().url().optional().nullable(),
-     duration: z.number().int().nonnegative().optional(),
+    duration: z.number().int().nonnegative().optional(),
     cloudinaryId: z.string().optional().nullable(),
     cloudinaryPublicId: z.string().optional().nullable(),
     featured: z.boolean().optional(),

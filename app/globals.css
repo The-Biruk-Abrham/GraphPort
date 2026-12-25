@@ -5,18 +5,18 @@
 @source "../src/**/*.{ts,tsx,js,jsx,mdx}";
 
 @theme {
-  --color-surface: #131313;
-  --color-background: #131313;
-  --color-on-surface: #e5e2e1;
-  --color-on-surface-variant: #d9c2b1;
-  --color-primary: #ffc38d;
-  --color-primary-container: #f89f43;
-  --color-on-primary-fixed: #2d1600;
-  --color-outline: #a18d7d;
-  --color-surface-container-lowest: #0e0e0e;
-  --color-surface-container-low: #1c1b1b;
-  --color-surface-container: #201f1f;
-  --color-surface-container-high: #2a2a2a;
+  --color-surface: #0d100e;
+  --color-background: #09090b;
+  --color-on-surface: #e8ece9;
+  --color-on-surface-variant: #a8b5ad;
+  --color-primary: #74c69d;
+  --color-primary-container: #52b788;
+  --color-on-primary-fixed: #071a10;
+  --color-outline: #6c7a72;
+  --color-surface-container-lowest: #090b0a;
+  --color-surface-container-low: #101412;
+  --color-surface-container: #151a17;
+  --color-surface-container-high: #1e2621;
 
   --font-display: "Plus Jakarta Sans", sans-serif;
   --font-body: "Hanken Grotesk", sans-serif;
@@ -43,8 +43,8 @@
 
 :root {
   color-scheme: dark;
-  color: #e5e2e1;
-  background: #000;
+  color: #e8ece9;
+  background: #09090b;
   font-family: "Hanken Grotesk", sans-serif;
 }
 
@@ -55,7 +55,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #000;
+  background: #09090b;
   color: var(--color-on-surface);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -86,17 +86,25 @@ select {
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(18, 24, 20, 0.55);
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(116, 198, 157, 0.12);
 }
 
 .cinematic-overlay {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(to bottom, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.85) 100%);
 }
 
-.amber-glow {
-  box-shadow: 0 0 40px -10px rgba(248, 159, 67, 0.3);
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(116, 198, 157, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(116, 198, 157, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.amber-glow,
+.green-glow {
+  box-shadow: 0 0 36px -8px rgba(82, 183, 136, 0.38);
 }
 
 .container-main {

@@ -16,35 +16,45 @@ export function About({ aboutText, aboutImage }: AboutProps) {
     <section id="about" className="py-[120px]">
       <div className="container-main grid grid-cols-1 items-center gap-16 md:grid-cols-2 md:gap-20">
         <Reveal className="relative">
-          <div className="group relative aspect-video overflow-hidden rounded-xl border border-white/10">
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-primary/20 bg-surface-container">
             <Image
               src={imageSrc}
-              alt="Professional video editing suite"
+              alt="Biruk Abrham — Graphic Design Studio"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
+            <div className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-primary/10" />
           </div>
-          <div className="absolute -right-10 -top-10 hidden h-40 w-40 rounded-tr-3xl border-r-2 border-t-2 border-primary/30 md:block" />
+          <div className="absolute -right-6 -top-6 hidden h-32 w-32 rounded-tr-3xl border-r-2 border-t-2 border-primary/40 md:block" />
         </Reveal>
 
-        <Reveal delay={0.1} className="space-y-4">
-          <SectionLabel>The Visionary</SectionLabel>
-          <SectionTitle>We Always Make The Best</SectionTitle>
+        <Reveal delay={0.1} className="space-y-5">
+          <SectionLabel>About Biruk</SectionLabel>
+          <SectionTitle>Design That Speaks With Clarity</SectionTitle>
           <p className="text-lg leading-relaxed text-on-surface-variant">
             {aboutText ??
-              'I am a passionate digital marketer and video editor dedicated to creating high-quality content that captures attention and drives results. From social media campaigns to cinematic wedding films, I combine creativity with data-driven strategies to deliver memorable experiences.'}
+              'I am Biruk Abrham, a graphic designer based in Addis Ababa, Ethiopia, blending structured visual thinking with modern aesthetics. From cohesive brand identities and logos to social campaigns and print-ready products, I turn ideas into crisp, purposeful design.'}
           </p>
 
-          <div className="grid grid-cols-2 gap-8 pt-6">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/5 px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary">
+            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+            Addis Ababa, Ethiopia — Open to Remote
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 pt-4">
             {aboutFeatures.map((feature) => (
-              <div key={feature} className="flex items-center gap-2 font-bold text-white">
+              <div key={feature} className="flex items-center gap-2.5 font-semibold text-white">
                 <span className="material-symbols-outlined filled text-primary">check_circle</span>
                 {feature}
               </div>
             ))}
           </div>
 
-          <PrimaryButton className="mt-8 px-8 py-3">Learn More</PrimaryButton>
+          <div className="pt-4">
+            <a href="#work">
+              <PrimaryButton className="px-8 py-3.5">View My Products</PrimaryButton>
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

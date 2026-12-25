@@ -33,7 +33,7 @@ export function Footer({ footerText, email, phone, brandName }: FooterProps) {
           ))}
         </div>
         <div className="font-mono text-xs text-on-surface-variant">
-          © {new Date().getFullYear()} {site.name}. ALL RIGHTS RESERVED.
+          © {new Date().getFullYear()} {displayName}. ALL RIGHTS RESERVED.
         </div>
       </div>
     </footer>

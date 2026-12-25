@@ -45,12 +45,12 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-3">
           <a
             href="#contact"
-            className="rounded bg-primary-container px-5 py-2 text-sm font-bold text-on-primary-fixed transition-transform hover:scale-95"
+            className="rounded-lg bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary-fixed transition-all hover:bg-primary hover:-translate-y-0.5"
           >
-            Contact
+            Hire Me
           </a>
         </div>
 

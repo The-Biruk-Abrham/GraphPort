@@ -8,8 +8,8 @@ dist
 npm-install.log
 
 # Media and large assets
-public/media
 src/assets
+tsconfig.tsbuildinfo
 
 # Local tooling / design exports
 .cursor

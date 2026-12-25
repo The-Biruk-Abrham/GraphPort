@@ -26,7 +26,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="border-b border-white/10 bg-surface-container-lowest/90 backdrop-blur-xl">
         <div className="container-main flex min-h-20 flex-col justify-between gap-4 py-4 md:flex-row md:items-center">
           <Link href="/admin/dashboard" className="font-display text-xl font-bold uppercase text-white">
-            Aman Creative Admin
+            Biruk Abrham <span className="text-primary">Admin</span>
           </Link>
           <form action={logout}>
             <button className="rounded border border-white/15 px-4 py-2 text-sm font-bold text-white hover:bg-white/5">

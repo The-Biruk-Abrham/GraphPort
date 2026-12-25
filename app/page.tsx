@@ -11,9 +11,11 @@ import { Footer } from '../src/components/Footer'
 import { heroImage as defaultHeroImage } from '../src/data/content'
 import { getProjects, getServices, getSkills, getSiteSettings, getTestimonials } from '@/lib/data'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
-  title: 'Aman Creative',
-  description: 'Digital marketer and creative video storyteller',
+  title: 'Biruk Abrham — Graphic Designer Portfolio',
+  description: 'Brand identity, visual systems, packaging, and digital design by Biruk Abrham',
 }
 
 export default async function HomePage() {
@@ -27,7 +29,9 @@ export default async function HomePage() {
     id: project.id,
     title: project.title,
     category: project.category,
-    image: project.videoUrl ?? project.thumbnailUrl,
+    description: project.description,
+    tags: project.tags,
+    image: project.thumbnailUrl || project.videoUrl || '',
   }))
 
   return (
@@ -35,10 +39,10 @@ export default async function HomePage() {
       <Navbar />
       <main>
         <Hero
-          heroTitle={siteSettings?.heroTitle ?? 'Digital Marketer & Creative Video Storyteller'}
+          heroTitle={siteSettings?.heroTitle ?? 'Graphic Designer & Visual Brand Architect'}
           heroSubtitle={
             siteSettings?.heroSubtitle ??
-            'I create engaging videos for TikTok, Instagram, and other platforms, helping brands grow through creative storytelling, content strategy, and performance analysis. I also produce cinematic wedding films that transform memories into timeless stories.'
+            'I craft memorable brand identities, editorial layouts, packaging, and digital visuals that help businesses stand out with clarity and style.'
           }
           heroImage={siteSettings?.heroImage ?? defaultHeroImage}
           heroCtaText={siteSettings?.heroCtaText}
@@ -49,7 +53,10 @@ export default async function HomePage() {
         />
         <SupportBar />
         <About
-          aboutText={siteSettings?.aboutText ?? 'I am a passionate digital marketer and video editor dedicated to creating high-quality content that captures attention and drives results. From social media campaigns to cinematic wedding films, I combine creativity with data-driven strategies to deliver memorable experiences.'}
+          aboutText={
+            siteSettings?.aboutText ??
+            'I am Biruk Abrham, a graphic designer based in Addis Ababa, Ethiopia, blending structured visual thinking with modern aesthetics. From cohesive brand identities and logos to social campaigns and print-ready products, I turn ideas into crisp, purposeful design.'
+          }
           aboutImage={siteSettings?.aboutImage ?? undefined}
         />
         <Services services={services} />
@@ -57,16 +64,16 @@ export default async function HomePage() {
         <Skills skills={skills} />
         <Testimonials testimonials={testimonials} />
         <Contact
-          email={siteSettings?.email ?? 'amanuealweldemariam@gmail.com'}
-          phone={siteSettings?.phone ?? '0993103133'}
-          whatsapp={siteSettings?.whatsapp ?? '0993103133'}
+          email={siteSettings?.email ?? 'birukabrhamet@gmail.com'}
+          phone={siteSettings?.phone ?? ''}
+          whatsapp={siteSettings?.whatsapp ?? ''}
         />
       </main>
       <Footer
-        footerText={siteSettings?.footerText ?? 'Creating Stories That Inspire and Content That Performs'}
-        email={siteSettings?.email ?? 'amanuealweldemariam@gmail.com'}
+        footerText={siteSettings?.footerText ?? 'Designing Visuals That Communicate and Endure'}
+        email={siteSettings?.email ?? 'birukabrhamet@gmail.com'}
         phone={siteSettings?.phone ?? ''}
-        brandName={siteSettings?.brandName ?? 'AMAN CREATIVE'}
+        brandName={siteSettings?.brandName ?? 'BIRUK ABRHAM'}
       />
     </>
   )

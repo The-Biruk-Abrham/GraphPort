@@ -48,7 +48,7 @@ export function PrimaryButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`rounded bg-primary-container px-8 py-4 font-bold text-on-primary-fixed transition-all hover:scale-95 hover:brightness-110 active:scale-90 ${className}`}
+      className={`rounded-lg bg-primary-container px-7 py-3.5 font-semibold text-on-primary-fixed shadow-[0_8px_24px_-6px_rgba(82,183,136,0.35)] transition-all duration-300 hover:bg-primary hover:-translate-y-0.5 active:translate-y-0 ${className}`}
       {...props}
     >
       {children}
@@ -63,7 +63,7 @@ export function GhostButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`rounded border border-white/20 px-8 py-4 font-bold text-white transition-colors hover:bg-white/5 ${className}`}
+      className={`rounded-lg border border-primary/30 bg-primary/5 px-7 py-3.5 font-semibold text-primary transition-all duration-300 hover:border-primary/60 hover:bg-primary/10 hover:-translate-y-0.5 ${className}`}
       {...props}
     >
       {children}
