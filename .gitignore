@@ -1,0 +1,18 @@
+node_modules
+.next
+dist
+.DS_Store
+*.local
+.env
+.env.*
+npm-install.log
+
+# Media and large assets
+public/media
+src/assets
+
+# Local tooling / design exports
+.cursor
+.gemini
+.vscode
+.stitch
